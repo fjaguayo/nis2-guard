@@ -13,7 +13,7 @@ rules touch it. Directive (EU) 2022/2555. Scope, Spain and management liability 
 | 21(2)(e) | Security in acquisition, development and maintenance; vulnerability handling and disclosure | SECURITY.md, CI with scanning, code review | INJECTION-SQL, EXEC-DANGEROUS, DEBUG-ENABLED, CORS-WILDCARD, PROJECT-NO-SECURITY-POLICY, PROJECT-NO-CI |
 | 21(2)(f) | Assessing the effectiveness of measures | Periodic tests, audit reports | PROJECT-NO-CI (partial) |
 | 21(2)(g) | Cyber hygiene and training | Training records | None (manual) |
-| 21(2)(h) | Cryptography and encryption | Use of TLS, algorithms and key management | TLS-VERIFY-OFF, CRYPTO-WEAK-CIPHER, CRYPTO-WEAK-HASH, HTTP-PLAINTEXT, SECRET-HARDCODED |
+| 21(2)(h) | Cryptography and encryption | Use of TLS, algorithms and key management | TLS-VERIFY-OFF, DORA-WEAK-TLS-VERSION, CRYPTO-WEAK-CIPHER, CRYPTO-WEAK-HASH, HTTP-PLAINTEXT, SECRET-HARDCODED |
 | 21(2)(i) | HR security, access control, asset management | Roles, least privilege, non-root containers, logs without sensitive data | DOCKER-ROOT, LOG-SENSITIVE, AUTH-JWT-UNSAFE, PROJECT-ENV-NOT-IGNORED |
 | 21(2)(j) | MFA and secure communications | MFA configuration in identity providers | AUTH-JWT-UNSAFE (partial) |
 

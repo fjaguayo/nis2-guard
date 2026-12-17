@@ -240,6 +240,13 @@ class DORATests(unittest.TestCase):
         self.assertNotIn("DORA-WEAK-TLS-VERSION",
                          rules_found({"a.py": "ctx.minimum_version = ssl.TLSVersion.TLSv1_2\n"}, ["dora"]))
 
+    def test_weak_tls_runs_in_default_nis2_scan(self):
+        findings, _ = scan_files({"a.py": "ctx = ssl.SSLContext(ssl.PROTOCOL_TLSv1)\n"})
+        tls = [f for f in findings if f["rule"] == "DORA-WEAK-TLS-VERSION"]
+        self.assertEqual(len(tls), 1)
+        self.assertEqual(tls[0]["art"], "21(2)(h)")
+        self.assertEqual(tls[0]["sev"], "high")
+
     def test_http_no_timeout(self):
         self.assertIn("DORA-HTTP-NO-TIMEOUT", rules_found({"a.py": "r = requests.get(url)\n"}, ["dora"]))
         self.assertNotIn("DORA-HTTP-NO-TIMEOUT",
