@@ -226,6 +226,21 @@ RULES = [
         "msg": "URL using unencrypted HTTP.",
         "fix": "Use HTTPS unless the traffic is strictly local.",
     },
+    # Legacy TLS is a NIS2 Art. 21(2)(h) issue too, so it runs in every scan.
+    {
+        "id": "DORA-WEAK-TLS-VERSION", "sev": "high",
+        "refs": {"nis2": "21(2)(h)", "gdpr": "32", "dora": "9"},
+        "pats": [
+            r"PROTOCOL_TLSv1(?:_1)?\b|PROTOCOL_SSLv[23]\b|\bTLSv1_(?:1_)?method\b|\bSSLv3_method\b",
+            r"TLSVersion\.(?:TLSv1(?:_1)?|SSLv3)\b",
+            r"minVersion\s*:\s*['\"]TLSv1(?:\.1)?['\"]",
+            r"secureProtocol\s*:\s*['\"](?:TLSv1|TLSv1_1|SSLv3)_method['\"]",
+            r"MinVersion\s*:\s*tls\.VersionTLS1[01]\b",
+            r"ssl_protocols[^;\n]*(?:\bSSLv3\b|\bTLSv1(?:\.1)?(?![.\d]))",
+        ],
+        "msg": "A legacy protocol (SSLv3, TLS 1.0 or TLS 1.1) is explicitly allowed.",
+        "fix": "Require TLS 1.2 as the minimum, TLS 1.3 where possible, and remove legacy protocols from server and client configuration.",
+    },
     {
         "id": "DORA-UNPINNED-ACTION", "sev": "low",
         "refs": {"nis2": "21(2)(d)", "dora": "28"},
@@ -320,20 +335,6 @@ RULES = [
         "fix": "Keep the system prompt static. Pass user input in the user turn, clearly delimited, and validate the model's output before acting on it.",
     },
     # ---------------- DORA ----------------
-    {
-        "id": "DORA-WEAK-TLS-VERSION", "sev": "high",
-        "refs": {"dora": "9", "nis2": "21(2)(h)"}, "fw_only": "dora",
-        "pats": [
-            r"PROTOCOL_TLSv1(?:_1)?\b|PROTOCOL_SSLv[23]\b|\bTLSv1_(?:1_)?method\b|\bSSLv3_method\b",
-            r"TLSVersion\.(?:TLSv1(?:_1)?|SSLv3)\b",
-            r"minVersion\s*:\s*['\"]TLSv1(?:\.1)?['\"]",
-            r"secureProtocol\s*:\s*['\"](?:TLSv1|TLSv1_1|SSLv3)_method['\"]",
-            r"MinVersion\s*:\s*tls\.VersionTLS1[01]\b",
-            r"ssl_protocols[^;\n]*(?:\bSSLv3\b|\bTLSv1(?:\.1)?(?![.\d]))",
-        ],
-        "msg": "A legacy protocol (SSLv3, TLS 1.0 or TLS 1.1) is explicitly allowed.",
-        "fix": "Require TLS 1.2 as the minimum, TLS 1.3 where possible, and remove legacy protocols from server and client configuration.",
-    },
     {
         "id": "DORA-HTTP-NO-TIMEOUT", "sev": "medium",
         "refs": {"dora": "9, 11"}, "code_only": True,
@@ -483,8 +484,6 @@ def scan_file(rel: Path, text: str, fws: list[str], is_ai_file: bool) -> list[di
     rules = []
     for rule in RULES:
         if not active(rule["refs"], fws):
-            continue
-        if rule.get("fw_only") and rule["fw_only"] not in fws:
             continue
         if rule.get("ai_file") and not is_ai_file:
             continue

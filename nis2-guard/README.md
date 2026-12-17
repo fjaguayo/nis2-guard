@@ -115,6 +115,7 @@ repository you scan.
 | LOG-SENSITIVE | Logs containing passwords or tokens | 21(2)(i) | GDPR 32 · DORA 9 |
 | AUTH-JWT-UNSAFE | JWT without signature verification | 21(2)(i), (j) | GDPR 32 · DORA 9 |
 | HTTP-PLAINTEXT | Unencrypted HTTP URLs | 21(2)(h) | GDPR 32 |
+| DORA-WEAK-TLS-VERSION | SSLv3, TLS 1.0 or TLS 1.1 explicitly allowed (Python, Node, Go, nginx) | 21(2)(h) | GDPR 32 · DORA 9 |
 | DORA-UNPINNED-ACTION | GitHub Actions referenced by tag or branch instead of a commit SHA | 21(2)(d) | DORA 28 |
 | PROJECT-NO-INCIDENT-PLAN | No incident response document | 21(2)(b), 23 | GDPR 33 · DORA 17, 19 |
 | PROJECT-NO-SBOM / NO-DEP-SCANNING / NO-LOCKFILE / UNPINNED-DEPS | Supply chain gaps | 21(2)(d) | DORA 28 |
@@ -154,7 +155,6 @@ The AI Act risk tier depends on how the system is deployed, not on the code.
 
 | Rule | Sev. | What it detects | DORA |
 |------|------|-----------------|------|
-| DORA-WEAK-TLS-VERSION | high | SSLv3, TLS 1.0 or TLS 1.1 explicitly allowed (Python, Node, Go, nginx) | Art. 9 |
 | DORA-HTTP-NO-TIMEOUT | medium | Outbound HTTP calls with no timeout (Python `requests`, Go default client) | Art. 9, 11 |
 | DORA-NO-RESILIENCE-LIB | low | Payment or banking SDK (Stripe, Adyen, Redsys, PayPal, Plaid…) with no retry, backoff or circuit breaker in the project | Art. 11 |
 | DORA-NO-HEALTHCHECK | low | Web service with no health or readiness endpoint | Art. 11, 24 |
